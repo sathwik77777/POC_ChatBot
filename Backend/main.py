@@ -24,8 +24,7 @@ except Exception as e:
     generator = None  # We'll handle this in the /ask route.
 
 
-# Cosine distance threshold (smaller is more similar).
-# Tune between 0.20 and 0.35 depending on your content.
+# Cosine distance threshold
 MAX_ALLOWED_DISTANCE = 0.25
 
 
@@ -119,7 +118,7 @@ def ask_question(payload: Query):
             "min_distance": min_distance
         }
 
-    # 3) Build context & call LLM
+    # 3 Build context & call LLM
     try:
         context_chunks = documents[0]
         context = "\n\n".join(context_chunks)[:4000]
@@ -141,7 +140,7 @@ def ask_question(payload: Query):
             "error": f"Generation failed: {repr(e)}"
         }
 
-    # 4) Optional: block generic model replies
+    # 4 block generic model replies
     if out.startswith(("As an AI", "Generally", "Typically", "I cannot")):
         return {
             "answer": "I don't have information about that in the provided documents",
